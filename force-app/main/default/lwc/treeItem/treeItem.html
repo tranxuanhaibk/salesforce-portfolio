@@ -1,0 +1,39 @@
+<template>
+    <div class="tree-node">
+        <div class="node-content">
+            <div if:true={hasChildren} class="toggle-btn" onclick={handleToggle}>
+                {toggleSymbol}
+            </div>
+            <div if:false={hasChildren} style="width: 20px;"></div>
+
+            <!-- <lightning-input 
+                type="checkbox" 
+                checked={item.selected}
+                onchange={handleCheck}
+                variant="label-hidden"
+                class="custom-checkbox">
+            </lightning-input>
+            
+
+            <span class="node-label" onclick={handleNodeClick}>{item.name}</span> -->
+<lightning-input 
+    type="checkbox" 
+    label={item.name} 
+    checked={item.selected}
+    onchange={handleInputChange} 
+    class="custom-combined-input">
+</lightning-input>
+        </div>
+
+        <template if:true={isExpanded}>
+            <template for:each={item.children} for:item="child">
+                <c-tree-item 
+                    key={child.id} 
+                    item={child}
+                    onchildchange={handleChildChange}
+                    onnodeselect={handleChildNodeSelect}>
+                </c-tree-item>
+            </template>
+        </template>
+    </div>
+</template>

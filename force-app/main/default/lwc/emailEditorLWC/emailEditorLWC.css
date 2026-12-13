@@ -1,0 +1,240 @@
+.container-left {
+    width: 80% !important;
+}
+
+.main-wrapper {
+    background-color: white;
+}
+
+.label-col {
+    width: 120px;
+    font-weight: bold;
+    flex-shrink: 0;
+    padding-top: 10px;
+}
+
+.custom-border-textarea .slds-textarea {
+    min-height: 250px;
+}
+
+.upload-instruction {
+    font-size: 12px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.lightning-tabset_vertical {
+    border: 1px solid #d8dde6;
+}
+
+.progress-wrapper {
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #0070d2; /* Màu xanh Salesforce */
+    transition: width 0.3s ease;
+}
+
+.status-text {
+    font-size: 11px;
+    color: #555;
+}
+
+.file-name {
+    font-weight: bold;
+    color: #16325c;
+}
+
+.file-size {
+    color: #706e6b;
+    font-size: 0.8rem;
+}
+
+.status-label {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+/* Thanh Progress Bar kiểu tinh tế */
+.progress-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: #dee2e6;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #0070d2;
+    transition: width 0.4s ease;
+}
+
+/* Hover hiệu ứng cho item */
+.file-item-container:hover {
+    background: #eef1f6;
+    border-color: #d8dde6;
+}
+
+:host {
+   --sds-c-textarea-sizing-min-height: 200px;
+}
+.upload-drop-zone {
+    border: 1px dashed #999;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.custom-attach-label {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #999;
+    padding: 4px 15px;
+    cursor: pointer;
+    color: #0070d2;
+}
+
+/* Container mặc định */
+.file-item-container {
+    background: #f3f3f3;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    position: relative; /* Quan trọng để progress bar bám đáy */
+    overflow: hidden;
+    transition: all 0.2s ease;
+    width: 100%; /* Đảm bảo file chiếm hết chiều ngang vùng upload */
+    text-align: left;
+}
+
+/* Style khi có lỗi - Force màu hồng để giống ảnh mẫu */
+.file-item-container.has-error {
+    background-color: #fff0f0 !important; 
+    border-color: #ffc7c7 !important;
+}
+
+.char-counter {
+    float: right;
+    bottom: 2px;
+    font-size: 11px;
+    color: #999; /* Màu xám nhạt như trong ảnh mẫu */
+    pointer-events: none; /* Không làm ảnh hưởng đến việc click vào input */
+}
+
+/* Chữ thông báo lỗi màu đỏ */
+.error-msg {
+    color: #ea001e !important;
+    font-size: 11px;
+    font-weight: bold;
+    display: block;
+    margin-top: 2px;
+}
+
+/* emailEditorLWC.css */
+
+/* Container bọc ngoài: copy border và padding của input để khớp width */
+
+
+.email-readonly-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px 8px; /* Tăng nhẹ padding để badge không dính sát border */
+    background-color: #f3f3f3; 
+    border: 1px solid #000;    
+    border-radius: 4px;
+    width: 100%;
+
+    /* --- PHẦN QUAN TRỌNG: GIỚI HẠN 2 DÒNG --- */
+    min-height: 38px;  /* Đảm bảo cao ít nhất 1 dòng */
+    max-height: 75px;  /* Khống chế tối đa 2 dòng, vượt quá sẽ scroll */
+    overflow-y: auto;  /* Kích hoạt thanh cuộn dọc */
+}
+
+/* Từng box email đơn lẻ */
+.email-tag {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 2px 10px;
+    border-radius: 15px; /* Bo tròn tạo hình Box/Pill */
+    font-size: 12px;
+    color: #333;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* Container file khi có lỗi */
+
+/* Đảm bảo tên file nổi bật khi lỗi */
+.has-error .file-name {
+    color: #000;
+    font-weight: bold;
+}
+
+.attachments-section {
+    width: 100%;
+}
+
+
+.inline-error-msg {
+    color: #ea001e;
+    font-size: 11px;
+    font-family: 'Noto Sans JP', sans-serif !important;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+
+.custom-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.custom-toast-box {
+    min-width: 350px;
+    max-width: 450px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+/* Định dạng danh sách lỗi bên trong toast */
+.slds-list_dotted {
+    margin-left: 20px;
+    font-size: 13px;
+    list-style: disc;
+}
+
+.slds-list_dotted li {
+    margin-bottom: 2px;
+}
+
+.noto-font {
+    font-family: 'Noto Sans JP', sans-serif !important;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}

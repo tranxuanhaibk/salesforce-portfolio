@@ -1,0 +1,186 @@
+<template>
+    <template if:true={showCustomToast}>
+        <div class="custom-toast-container">
+            <div class="slds-notify slds-notify_toast slds-theme_error custom-toast-box">
+                <lightning-icon icon-name="utility:error" variant="inverse" size="small" class="slds-m-right_small"></lightning-icon>
+                <div class="slds-notify__content">
+                    <div class="noto-font" style="font-weight: bold; margin-bottom: 4px;">Error Details:</div>
+                    <ul class="noto-font slds-list_dotted">
+                        <template for:each={toastMessages} for:item="msg">
+                            <li key={msg}>{msg}</li>
+                        </template>
+                    </ul>
+                </div>
+                <lightning-button-icon icon-name="utility:close" variant="bare-inverse" onclick={closeToast} class="slds-m-left_medium"></lightning-button-icon>
+            </div>
+        </div>
+    </template>
+    <div class="main-wrapper">
+<lightning-tabset variant="vertical" class="custom-tabset">
+            
+            <lightning-tab label="Editor Email" value="editor">
+                <template lwc:if={isPreviewEmail}>
+                    <c-email-preview 
+                        subject={subject}
+                        body={body}
+                        recipients={recipientsList}>
+                    </c-email-preview>
+                </template>
+                <template lwc:else>
+                    <div class="container-right slds-p-around_medium">
+                        
+                        <div class="slds-grid slds-m-bottom_small">
+                            <div class="label-col">Recipients</div>
+                            <div class="slds-col slds-size_8-of-12">
+                                <div class="email-readonly-container">
+                                    <template for:each={recipientsList} for:item="res">
+                                        <span key={email} class="email-tag">{res.name}</span>
+                                    </template>
+                                </div>
+
+                                <template if:true={recipientError}>
+                                    <div class="inline-error-msg">
+                                        At least one email address is required.
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="slds-col slds-size_4-of-12 slds-p-left_medium">
+                                <lightning-button 
+                                    label="Select Recipients" 
+                                    onclick={openModal} 
+                                    class="custom-full-width-btn">
+                                </lightning-button>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-m-bottom_small">
+                            <div class="label-col">Subject</div>
+                            <div class="slds-col slds-size_8-of-12">
+                                <lightning-input 
+                                    type="text" 
+                                    variant="label-hidden" 
+                                    value={subject} 
+                                    onchange={handleSubjectChange}
+                                    required
+                                    max-length="100"
+                                    message-when-value-missing="Subject"
+                                    class="custom-border-input subject-input">
+                                </lightning-input>
+                                <div class="char-counter">{subjectLen}/100</div>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-m-bottom_small">
+                            <div class="label-col">Body</div>
+                            <div class="slds-col slds-size_8-of-12">
+                                <lightning-textarea 
+                                    variant="label-hidden" 
+                                    class="custom-border-textarea body-field body-input"
+                                    required
+                                    max-length="1000"
+                                    onchange={handleBodyChange}
+                                    message-when-value-missing="Body">
+                                </lightning-textarea>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-m-bottom_small">
+                            <div class="label-col"></div>
+                            <div class="slds-col slds-size_8-of-12">
+                                <div class="upload-drop-zone">
+                                    <p class="upload-instruction">(Max 2MB)</p>
+                                    <label class="custom-attach-label">
+                                        <lightning-icon icon-name="utility:attach" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                                        <span>attach</span>
+                                        <input type="file" class="slds-hide" onchange={handleFileChange} accept=".pdf, .jpg, .jpeg, .png">
+                                    </label>
+                                    <div class="attachments-section ">
+                                    <template if:true={filesList.length}>
+                                        <div class="files-list-container">
+                                                <template for:each={filesList} for:item="file" for:index="index">
+                                                    <div key={file.id} class={file.containerClass}>
+                                                        <div class="slds-grid slds-grid_vertical-align-center slds-p-around_x-small">
+                                                            <div class="slds-m-right_small">
+                                                                <lightning-icon icon-name={file.iconName} size="small"></lightning-icon>
+                                                            </div>
+
+                                                            <div class="slds-col slds-truncate">
+                                                                <span class="file-name">{file.name}</span>
+                                                                
+                                                                <template if:false={file.hasError}>
+                                                                    <span class="file-info slds-m-left_xx-small">({file.sizeFormatted})</span>
+                                                                </template>
+                                                                
+                                                                <template if:true={file.hasError}>
+                                                                    <div class="error-msg">{file.errorMessage}</div>
+                                                                </template>
+                                                            </div>
+
+                                                            <template if:true={file.isUploading}>
+                                                                <div class="status-label slds-m-right_small">
+                                                                    ádasdadas ({file.progress}%)
+                                                                </div>
+                                                            </template>
+
+                                                            <div class="file-actions">
+                                                                <template if:false={file.isUploading}>
+                                                                    <lightning-button-icon icon-name="utility:download" variant="bare" 
+                                                                        onclick={downloadFile} data-index={index} class="slds-m-right_small">
+                                                                    </lightning-button-icon>
+                                                                </template>
+                                                                <lightning-button-icon icon-name="utility:delete" variant="bare" 
+                                                                    onclick={removeFile} data-id={file.id}>
+                                                                </lightning-button-icon>
+                                                            </div>
+                                                        </div>
+
+                                                        <template if:true={file.isUploading}>
+                                                            <div class="progress-bar-bg">
+                                                                <div class="progress-bar-fill" style={file.progressStyle}></div>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                        </div>
+                                    </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                            <div class="label-col"></div>
+                            <div class="slds-col slds-size_8-of-12 slds-grid slds-grid_vertical-align-center">
+                                <lightning-input type="checkbox" label="Schedule send" onchange={handleScheduleToggle}></lightning-input>
+                                <div class="datetime-box slds-m-left_small">
+                                    <lightning-input type="datetime" variant="label-hidden" disabled={isScheduleDisabled} class="custom-border-input"></lightning-input>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-grid_align-center slds-m-top_large">
+                            <lightning-button variant="brand" label="Send" class="big-send-btn" onclick={handleSend}></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </lightning-tab>
+
+            <lightning-tab label="History" value="history">
+                <div class="slds-p-around_medium tab-history-content">
+                    <h2 class="slds-text-heading_medium">history</h2>
+                </div>
+            </lightning-tab>
+
+        </lightning-tabset>
+
+
+        <template if:true={isModalOpen}>
+            <c-recipient-modal
+                tree-data-parent={treeData}
+                selected-recipients={recipientsList}
+                onclose={closeModal} 
+                onconfirm={handleConfirmSelection}>
+            </c-recipient-modal>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,89 @@
+/* Header Styles */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.top-bar {
+    background-color: #f8f9fa;
+    padding: 10px 0;
+    text-align: right;
+}
+
+.contact-info span {
+    margin-left: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #007bff;
+}
+
+.nav-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-menu li {
+    margin-left: 20px;
+    position: relative;
+}
+
+.nav-menu a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-menu a:hover {
+    color: #007bff;
+}
+
+.dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    top: 100%;
+    left: 0;
+    z-index: 1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px;
+    color: #333;
+}
+
+.dropdown-content a:hover {
+    background-color: #f8f9fa;
+}
+
+.book-appointment {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.book-appointment:hover {
+    background-color: #0056b3;
+}

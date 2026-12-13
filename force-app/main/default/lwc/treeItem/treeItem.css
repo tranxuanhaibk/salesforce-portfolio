@@ -1,0 +1,72 @@
+:host {
+    font-family: 'Noto Sans JP', sans-serif !important;
+}
+
+.tree-node {
+    position: relative;
+    padding-left: 20px; /* Khoảng cách để vẽ đường kẻ đứng */
+}
+
+/* Đường kẻ đứng nối các node */
+.tree-node::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: -10px;
+    bottom: 0;
+    border-left: 1px dotted #999;
+}
+
+/* Đường kẻ ngang nối vào icon toggle */
+.node-content::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 15px;
+    width: 10px;
+    border-top: 1px dotted #999;
+}
+
+.node-content {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 4px 0;
+}
+
+/* Icon Toggle (+/-) nhỏ gọn trong khung vuông */
+.toggle-btn {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #999;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #0070d2;
+    cursor: pointer;
+    z-index: 1;
+    margin-right: 6px;
+    border-radius: 2px;
+    line-height: 1;
+}
+
+/* Tên phòng ban */
+.node-label {
+    font-size: 13px;
+    color: #333;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+.node-label:hover {
+    color: #0070d2;
+    text-decoration: underline;
+}
+
+/* Checkbox chuẩn Salesforce nhưng thu nhỏ */
+.custom-checkbox {
+    --slds-c-checkbox-shadow-focus: none;
+    transform: scale(0.9);
+}

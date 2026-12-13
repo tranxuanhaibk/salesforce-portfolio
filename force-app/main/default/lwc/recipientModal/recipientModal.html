@@ -1,0 +1,151 @@
+<template>
+    <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_large">
+        <div class="slds-modal__container">
+            <!-- <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Select Recipient</h2>
+            </header> -->
+            <!-- <div class="title-css">
+                <p>Select Recipient</p>
+                <lightning-icon icon-name="utility:close" size="xx-small" onclick={handleCloseModal}></lightning-icon>
+            </div> -->
+
+            <div class="slds-modal__content slds-p-around_medium modal-body-container">
+                <div class="title-css">
+                    <p>Select Recipient</p>
+                    <lightning-icon 
+                        icon-name="utility:close" 
+                        size="xx-small" 
+                        class="slds-p-around_xx-small"
+                        onclick={handleCloseModal}>
+                    </lightning-icon>
+                </div>
+
+                <div class="selected-recipients-box slds-m-bottom_medium">
+                    <template for:each={selectedRecipients} for:item="res">
+                        <span key={res.id} class="slds-badge slds-m-around_xx-small">
+                            {res.name}
+                            <lightning-button-icon icon-name="utility:close" size="xx-small" variant="bare"
+                                onclick={handleRemoveBadge} data-id={res.id} class="slds-m-left_xx-small">
+                            </lightning-button-icon>
+                        </span>
+                    </template>
+                </div>
+
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="list-card">
+                            <div class="header-title">Organization Tree</div>
+                            <div class="card-header slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-col_bump-left search-container">
+                                    <lightning-input 
+                                        type="search" 
+                                        variant="label-hidden" 
+                                        placeholder="Search..." 
+                                        onchange={handleOrgSearch}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                            <div class="slds-p-around_small scrollable-content">
+                                <template if:true={isOrgSearching}>
+                                    <template if:true={hasOrgResults}>
+                                        <template for:each={filteredOrgList} for:item="org">
+                                            <div key={org.id} class="slds-p-vertical_xxx-small">
+                                                <div class="custom-checkbox">
+                                                    <input type="checkbox" id={org.id} checked={org.selected} data-id={org.id} onchange={handleOrgSearchSelect} />
+                                                    <label for={org.id}>
+                                                        {org.name}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={hasOrgResults}>
+<div class="no-result-container">
+            <div class="no-result-text">
+                Không tìm thấy kết quả nào phù hợp
+            </div>
+        </div>
+                                    </template>
+                                </template>
+
+                                <template if:false={isOrgSearching}>
+                                    <template for:each={treeData} for:item="root">
+                                        <c-tree-item 
+                                            key={root.id} 
+                                            item={root} 
+                                            is-expanded={root.expanded}
+                                            onchildchange={handleSelectionChange}
+                                            onnodeselect={handleNodeSelect}>
+                                        </c-tree-item>
+                                    </template>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-3">
+                        <div class="list-card">
+                            <div class="header-title">Staff List</div>
+                            <div class="card-header slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-m-right_medium">
+                                    <div class="custom-checkbox" style="margin-left: 5px;">
+                                        <input type="checkbox" id="select-all" checked={isSelectAll} onchange={handleSelectAllStaff} />
+                                        <label for="select-all">
+                                            Select All
+                                        </label>
+                                    </div>
+                                </div>
+                                <!-- <div class="slds-col_bump-left search-container">
+                                    <lightning-input 
+                                        type="search" 
+                                        variant="label-hidden" 
+                                        placeholder="Search staff..."
+                                        class="custom-search"
+                                        onchange={handleStaffSearch}>
+                                    </lightning-input>
+                                </div> -->
+                                <div class="search-wrapper slds-col_bump-left">
+                                    <input type="text" 
+                                        class="custom-search-input" 
+                                        placeholder="Search staff..." 
+                                        oninput={handleStaffSearch}>
+                                    <lightning-icon 
+                                        icon-name="utility:search" 
+                                        size="xx-small" 
+                                        class="search-icon-right">
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="slds-p-around_small scrollable-content">
+                                <template if:true={hasStaffDisplay}>
+                                    <div class="staff-grid">
+                                        <template for:each={displayedStaffList} for:item="staff">
+                                            <div key={staff.id} class="staff-item">
+                                                <div class="custom-checkbox">
+                                                    <input type="checkbox" id={staff.id} checked={staff.selected} data-id={staff.id} onchange={handleStaffCheckboxChange} />
+                                                    <label for={staff.id}>
+                                                        {staff.name}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:false={hasStaffDisplay}>
+                                    <div class="slds-text-align_center slds-p-around_medium slds-text-color_weak">
+                                        {staffEmptyMessage}
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Confirm" variant="brand" onclick={confirmSelection}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

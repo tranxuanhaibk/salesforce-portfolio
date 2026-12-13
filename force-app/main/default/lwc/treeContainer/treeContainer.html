@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Checkbox File Tree" icon-name="standard:file">
+        <div class="slds-p-around_medium tree-border">
+            <template for:each={treeData} for:item="rootItem">
+                <c-tree-item 
+                    key={rootItem.id} 
+                    item={rootItem}
+                    onchildchange={handleSelectionChange}>
+                </c-tree-item>
+            </template>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Select" variant="brand" onclick={handleSelectClick} class="slds-m-right_x-small"></lightning-button>
+            <lightning-button label="Cancel" onclick={handleCancelClick}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

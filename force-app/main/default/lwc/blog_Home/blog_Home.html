@@ -1,0 +1,45 @@
+<template>
+    <div class="container">
+        <!-- Header -->
+        <c-blog_-header></c-blog_-header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>We Provide Medical Services That You Can Trust!</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed nisl pellentesque, faucibus libero eu, gravida quam.</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn">Get Appointment</button>
+                    <button class="secondary-btn">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for image -->
+                <div class="image-placeholder"></div>
+            </div>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="feature-cards">
+            <div class="card">
+                <h3>Lorem Amet</h3>
+                <p>Emergency Cases</p>
+            </div>
+            <div class="card">
+                <h3>Fusce Porttitor</h3>
+                <p>Doctors Timetable</p>
+            </div>
+            <div class="card">
+                <h3>Donec Luctus</h3>
+                <p>Open Hours</p>
+            </div>
+        </section>
+
+        <div class="phone-icon" onclick={handleClick}>
+            <lightning-icon icon-name="utility:phone" alternative-text="Phone" size="large"></lightning-icon>
+        </div>
+
+        <!-- Footer -->
+       <c-blog_-footer></c-blog_-footer>
+    </div>
+</template>

@@ -1,0 +1,26 @@
+<template>
+    <div class="container">
+        <div class="subject-section">
+            <p>Subject</p>
+            <lightning-input type="text" value={subjectValue} onchange={handleChangeValue} data-name="subject"></lightning-input>
+        </div>
+        <div class="category">
+            <p>Category</p>
+            <lightning-combobox
+                name="category"
+                label="Category"
+                data-name="category"
+                value={categoryValue}
+                placeholder="Select Category"
+                options={options}
+                onchange={handleChangeValue}>
+            </lightning-combobox>
+        </div>
+        <div class="description-section">
+            <p>Description</p>
+            <lightning-input-rich-text value={descriptionValue} formats={formats} onchange={handleChangeValue} data-name="description">
+            </lightning-input-rich-text>
+        </div>
+        <div class="content" lwc:dom="manual"></div>
+    </div>
+</template>

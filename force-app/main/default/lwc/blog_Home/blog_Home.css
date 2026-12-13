@@ -1,0 +1,110 @@
+/* General Styles */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    padding: 50px 0;
+    background-color: #f0f4f8;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    color: #333;
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: #666;
+    margin: 20px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.primary-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
+}
+
+.secondary-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background-color: #555;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.image-placeholder {
+    width: 300px;
+    height: 300px;
+    background-color: #e0e0e0;
+    display: inline-block;
+}
+
+/* Feature Cards */
+.feature-cards {
+    display: flex;
+    gap: 20px;
+    padding: 50px 0;
+}
+
+.card {
+    flex: 1;
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.phone-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.phone-icon:hover {
+    transform: scale(1.1);
+}
