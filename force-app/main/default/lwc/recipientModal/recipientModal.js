@@ -257,49 +257,68 @@ autoSelectStaffList(nodes) {
     }
 
     // --- LOGIC GOM NHÓM BADGE (YÊU CẦU MỚI) ---
-    updateBadges() {
-        let finalBadges = [];
+updateBadges() {
+    let finalBadges = [];
 
-        const checkAndAggregate = (node) => {
-            // 1. Kiểm tra staff của chính node đó
-            const hasStaff = node.staffs && node.staffs.length > 0;
-            const allStaffSelected = hasStaff ? node.staffs.every(s => s.selected) : true;
+    const checkAndAggregate = (node) => {
+        const hasStaff = node.staffs && node.staffs.length > 0;
+        const hasChildren = node.children && node.children.length > 0;
+        
+        let childrenData = [];
+        let allChildrenSelectedAndAggregated = true;
+        let hasAnySelection = false;
 
-            // 2. Kiểm tra các con
-            const hasChildren = node.children && node.children.length > 0;
-            let allChildrenAggregated = true;
-            let childrenBadges = [];
-
-            if (hasChildren) {
-                node.children.forEach(child => {
-                    const result = checkAndAggregate(child);
-                    if (!result.aggregated) allChildrenAggregated = false;
-                    childrenBadges.push(...result.data);
-                });
-            }
-
-            // 3. Quyết định gom nhóm
-            // Điều kiện: Tất cả staff của mình OK AND tất cả con của mình OK AND node có nội dung
-            if (allStaffSelected && allChildrenAggregated && (hasStaff || hasChildren)) {
-                return { aggregated: true, data: [{ id: node.id, name: node.name, isNode: true }] };
-            } else {
-                let individualStaff = [];
-                if (hasStaff) {
-                    node.staffs.forEach(s => {
-                        if (s.selected) individualStaff.push({ id: s.id, name: s.name, email: s.email, isNode: false });
-                    });
+        // 1. Xử lý nhân viên tại node này
+        let selectedStaffs = [];
+        if (hasStaff) {
+            node.staffs.forEach(s => {
+                if (s.selected) {
+                    selectedStaffs.push({ id: s.id, name: s.name, email: s.email, isNode: false });
+                    hasAnySelection = true;
+                } else {
+                    allChildrenSelectedAndAggregated = false; 
                 }
-                return { aggregated: false, data: [...individualStaff, ...childrenBadges] };
-            }
-        };
+            });
+        }
 
-        this.treeData.forEach(root => {
-            const res = checkAndAggregate(root);
-            finalBadges.push(...res.data);
-        });
+        // 2. Xử lý các Group con (人事部 I, II...)
+        if (hasChildren) {
+            node.children.forEach(child => {
+                const result = checkAndAggregate(child);
+                // Nếu bất kỳ con nào chưa chọn hết hoặc không gom được, cha cũng không thể gom
+                if (!result.aggregated) allChildrenAggregated = false; 
+                if (result.hasSelection) hasAnySelection = true;
+                childrenData.push(...result.data);
+            });
+        }
 
-        this.selectedRecipients = finalBadges;
-    }
+        // ĐIỀU KIỆN GOM NHÓM: 
+        // Nếu chọn hết sạch Staff VÀ chọn hết sạch Group con VÀ có ít nhất 1 người được chọn
+        const isEveryThingSelected = allChildrenSelectedAndAggregated && (hasStaff || hasChildren) && hasAnySelection;
+
+        if (isEveryThingSelected) {
+            return { 
+                aggregated: true, 
+                hasSelection: true,
+                data: [{ id: node.id, name: node.name, isNode: true }] 
+            };
+        } else {
+            // Nếu không đủ điều kiện gom (ví dụ uncheck 1 người), trả về danh sách lẻ
+            return { 
+                aggregated: false, 
+                hasSelection: hasAnySelection,
+                data: [...selectedStaffs, ...childrenData] 
+            };
+        }
+    };
+
+    this.treeData.forEach(root => {
+        const res = checkAndAggregate(root);
+        finalBadges.push(...res.data);
+    });
+
+    this.selectedRecipients = finalBadges;
+}
 
     // --- HELPERS ---
     refreshStaffListUI() {

@@ -1,52 +1,64 @@
 <template>
-    <div class="slds-box slds-theme_default">
-        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Email Preview</h2>
+    <div class="slds-p-around_large slds-theme_default preview-container">
+        
+        <div class="slds-grid slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-6 label-column">
+                <span class="bold-text">To:</span>
+            </div>
+<div class="slds-col slds-size_5-of-6">
+    <template for:each={formattedSelectedItems} for:item="item">
+        <span key={item.id} class="value-text">
+            {item.name}<template if:true={item.showComma}>, </template>
+        </span>
+    </template>
+</div>
+        </div>
 
-        <div class="slds-form-element slds-m-bottom_small">
-            <span class="slds-form-element__label">To:</span>
-            <div class="slds-form-element__control slds-box slds-box_xx-small">
-                <template for:each={selectedItems} for:item="item">
-                    <span key={item.id} class="slds-pill slds-m-around_xx-small">
-                        <span class="slds-pill__label" title={item.name}>{item.name}</span>
-                    </span>
+        <div class="slds-grid slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-6 label-column">
+                <span class="bold-text">Subject:</span>
+            </div>
+            <div class="slds-col slds-size_5-of-6">
+                <span class="value-text">{subject}</span>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-6 label-column">
+                <span class="bold-text">Content:</span>
+            </div>
+            <div class="slds-col slds-size_5-of-6 value-text body-content">
+                 <lightning-formatted-text value={body}></lightning-formatted-text>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-6 label-column">
+                <span class="bold-text">Attachments:</span>
+            </div>
+            <div class="slds-col slds-size_5-of-6">
+                <template for:each={filesList} for:item="file">
+                    <button key={file.id} 
+                            class="custom-file-badge slds-m-right_small"
+                            onclick={downloadFile}>
+                        {file.name} ({file.size})
+                    </button>
                 </template>
             </div>
         </div>
 
-        <div class="slds-form-element slds-m-bottom_small">
-            <span class="slds-form-element__label">Subject:</span>
-            <div class="slds-text-body_regular slds-p-left_small">
-                Notification of Digital Document Distribution
+        <div class="slds-grid slds-m-bottom_xx-large">
+            <div class="slds-col slds-size_1-of-6 label-column">
+                <span class="bold-text">Scheduled Send Time:</span>
+            </div>
+            <div class="slds-col slds-size_5-of-6">
+                <span class="value-text">Immediately</span>
             </div>
         </div>
 
-        <div class="slds-form-element slds-m-bottom_small">
-            <span class="slds-form-element__label">Content:</span>
-            <div class="slds-box slds-theme_shade">
-                <p>Thank you for using our digital subscription service.</p>
-                <p>We are pleased to inform you that the latest issue has been distributed.</p>
-                <br/>
-                <p>It is available on your My Page, so please download and use it.</p>
-                <p><a href="https://example.com/my-page">https://example.com/my-page</a></p>
-            </div>
-        </div>
-
-        <div class="slds-form-element slds-m-bottom_small">
-            <span class="slds-form-element__label">Attachments:</span>
-            <div class="slds-m-left_small">
-                <span class="slds-badge slds-m-right_xx-small">file1.zip (344KB)</span>
-                <span class="slds-badge">file2.pdf (72KB)</span>
-            </div>
-        </div>
-
-        <div class="slds-form-element slds-m-bottom_large">
-            <span class="slds-form-element__label">Scheduled Send Time:</span>
-            <span class="slds-m-left_small">Immediately</span>
-        </div>
-
-        <div class="slds-text-align_center">
-            <lightning-button label="Back" onclick={handleBack} class="slds-m-right_small"></lightning-button>
-            <lightning-button label="Send Email" variant="brand" onclick={handleSend}></lightning-button>
+        <div class="slds-grid slds-grid_align-center slds-m-top_large">
+            <button class="slds-button slds-button_neutral custom-btn" onclick={handleBack}>Back</button>
+            <button class="slds-button slds-button_brand custom-btn" onclick={handleSend}>Send Email</button>
         </div>
     </div>
 </template>

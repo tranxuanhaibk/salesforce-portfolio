@@ -13,16 +13,24 @@
                 variant="label-hidden"
                 class="custom-checkbox">
             </lightning-input>
+
             
 
             <span class="node-label" onclick={handleNodeClick}>{item.name}</span> -->
-<lightning-input 
+
+
+                <div class="custom-checkbox">
+                    <input type="checkbox" checked={item.selected} 
+                        onchange={handleInputChange} />
+                    <label>{item.name}</label>
+                </div>
+<!-- <lightning-input 
     type="checkbox" 
     label={item.name} 
     checked={item.selected}
     onchange={handleInputChange} 
     class="custom-combined-input">
-</lightning-input>
+</lightning-input> -->
         </div>
 
         <template if:true={isExpanded}>
@@ -30,6 +38,7 @@
                 <c-tree-item 
                     key={child.id} 
                     item={child}
+                    is-expanded={child.expanded}
                     onchildchange={handleChildChange}
                     onnodeselect={handleChildNodeSelect}>
                 </c-tree-item>

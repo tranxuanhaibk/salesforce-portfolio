@@ -1,0 +1,49 @@
+.preview-container {
+    background-color: white;
+}
+
+.label-column {
+    width: 150px; /* Đặt độ rộng cố định cho nhãn tiếng Anh */
+    flex: none;
+}
+
+.bold-text {
+    font-weight: bold;
+    color: #000;
+}
+
+.value-text {
+    color: #333;
+}
+
+.body-content p {
+    margin-bottom: 2px;
+}
+
+.link-text {
+    color: #0070d2;
+    text-decoration: none;
+}
+
+/* Kiểu dáng file đính kèm dạng thẻ bấm được */
+.custom-file-badge {
+    border: 1px solid #d8dde6;
+    background: #f4f6f9;
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-file-badge:hover {
+    background: #e0e5ee;
+    border-color: #0070d2;
+}
+
+/* Tùy chỉnh kích thước nút Back/Send */
+.custom-btn {
+    width: 140px;
+    margin: 0 10px;
+}

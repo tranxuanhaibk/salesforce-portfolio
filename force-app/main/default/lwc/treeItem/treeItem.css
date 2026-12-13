@@ -36,8 +36,8 @@
 
 /* Icon Toggle (+/-) nhỏ gọn trong khung vuông */
 .toggle-btn {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     border: 1px solid #999;
     background: #fff;
     display: flex;
@@ -66,7 +66,55 @@
 }
 
 /* Checkbox chuẩn Salesforce nhưng thu nhỏ */
-.custom-checkbox {
+/* .custom-checkbox {
     --slds-c-checkbox-shadow-focus: none;
     transform: scale(0.9);
+} */
+/* Container căn giữa ô check và chữ */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+   /* margin-bottom: 4px;*/
+}
+
+/* Tùy chỉnh trực tiếp ô input */
+.custom-checkbox input[type="checkbox"] {
+    appearance: none; /* Quan trọng nhất: Xóa giao diện mặc định */
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #b1b1b1;
+    border-radius: 3px; /* Bo góc như hình */
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.1s ease;
+    flex-shrink: 0; /* Không bị méo ô khi chữ quá dài */
+}
+
+/* Khi được tích (Checked) */
+.custom-checkbox input[type="checkbox"]:checked {
+    background-color: #0070d2; /* Màu xanh dương giống hình */
+    border-color: #0070d2;
+}
+
+/* Vẽ dấu tích trắng bằng pseudo-element trên chính ô input */
+.custom-checkbox input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.custom-checkbox label {
+    cursor: pointer;
+    font-size: 13px;
+    color: #3e3e3c;
+    user-select: none;
 }

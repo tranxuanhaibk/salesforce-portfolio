@@ -7,11 +7,6 @@ export default class ArticlePage extends NavigationMixin(LightningElement) {
     isLoaded = false;
     articleList=[];
 
-    get post1Background() {
-        return `background-image: url('${myAvatar}');`;
-    }
-
-
     connectedCallback() {
         this.isLoaded = false;
         this._getArticleList();

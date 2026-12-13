@@ -1,4 +1,5 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, track, wire } from 'lwc';
+import { subscribe, EnclosingTabId, unsubscribe } from 'lightning/platformWorkspaceApi';
 
 export default class EmailEditorLWC extends LightningElement {
     @track recipientsList = [];
@@ -103,6 +104,23 @@ export default class EmailEditorLWC extends LightningElement {
                 ]
             }
         ];
+
+    @wire(EnclosingTabId) tabId;
+    async handleTabSwitch() {
+        console.log('handleTabSwitch');
+        
+        const result = await ConfirmDialog.open({
+            size: 'small',
+            description: 'Xác nhận rời khỏi trang',
+            content: 'タブを切り替えると選択した内容は保存されません。よろしいですか？'
+        });
+        
+        if (result) {
+            this.clearData(); // Xóa data và để user đi
+        } else {
+            // Cố gắng giữ user ở lại (tùy thuộc vào cơ chế điều hướng)
+        }
+    }
 
 
     // Hàm xác định Icon dựa trên đuôi file

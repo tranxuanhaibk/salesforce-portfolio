@@ -4,6 +4,12 @@ export default class TreeItem extends LightningElement {
     @api item;
     @api isExpanded = false; // Có thể để mặc định là true nếu muốn mở hết 10 cấp
 
+
+    connectedCallback() {
+        console.log('item ', this.item);
+
+    }
+
     get hasChildren() {
         return this.item.children && this.item.children.length > 0;
     }
@@ -16,6 +22,7 @@ export default class TreeItem extends LightningElement {
         event.stopPropagation();
         this.isExpanded = !this.isExpanded;
     }
+    
 
     // handleInputClick(event) {
     //     this.dispatchEvent(new CustomEvent('nodeselect', {
